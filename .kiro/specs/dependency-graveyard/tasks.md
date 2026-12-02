@@ -79,8 +79,8 @@
 
 ## 15. UI tests
 
-- [ ] 15.1 Input validation rendering (invalid JSON, no dependencies) and example-button behavior (Vitest + Testing Library, network mocked). _Requirements: FR-1.3, NFR-2_
-- [ ] 15.2 Epitaph opens on grave activation (click and keyboard) and closes on Escape. _Requirements: FR-5.2, FR-5.3, NFR-2_
+- [x] 15.1 Input validation rendering (invalid JSON, no dependencies) and example-button behavior (Vitest + Testing Library, network mocked). _Requirements: FR-1.3, NFR-2_
+- [x] 15.2 Epitaph opens on grave activation (click and keyboard) and closes on Escape. _Requirements: FR-5.2, FR-5.3, NFR-2_
 
 ## 16. Page metadata
 
@@ -88,5 +88,5 @@
 
 ## 17. Final checks
 
-- [ ] 17.1 All unit/property tests pass (`npm run test`); `npm run check-sample` passes against live services. _Requirements: NFR-2_
-- [ ] 17.2 Confirm `.kiro/` is committed and not gitignored; commit remaining docs and code with English commit messages. _Requirements: NFR-4_
+- [x] 17.1 All unit/property tests pass (`npm run test`); `npm run check-sample` passes against live services. _Requirements: NFR-2_
+- [x] 17.2 Confirm `.kiro/` is committed and not gitignored; commit remaining docs and code with English commit messages. _Requirements: NFR-4_
