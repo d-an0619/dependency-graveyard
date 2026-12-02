@@ -571,3 +571,38 @@ button.grave:focus-visible {
     animation: ghost-float 3s ease-in-out infinite;
   }
 }
+
+/* ----- Epitaph modal (FR-5.2, FR-5.3) ----- */
+.epitaph-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+}
+.epitaph {
+  width: min(32rem, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  color: var(--color-moon);
+  background: var(--color-sky-bottom);
+  border: 1px solid var(--color-unknown);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+}
+.epitaph--dead { border-color: var(--color-dead); }
+.epitaph--dying { border-color: var(--color-dying); }
+.epitaph--alive { border-color: var(--color-alive); }
+.epitaph__title { margin: 0; font-family: var(--font-display); overflow-wrap: anywhere; }
+.epitaph__verdict { margin: 0.25rem 0 1rem; font-weight: 700; letter-spacing: 0.1em; }
+.epitaph__facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+.epitaph__facts dt { opacity: 0.7; }
+.epitaph__facts dd { margin: 0; overflow-wrap: anywhere; }
+.epitaph a { color: var(--color-moon); }
+.epitaph a:focus-visible,
+.epitaph__close:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.epitaph__close { margin-top: 1rem; padding: 0.4rem 1rem; cursor: pointer; }

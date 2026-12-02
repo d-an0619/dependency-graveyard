@@ -15,6 +15,7 @@ import type { DependencyInput, PackageReport } from '../../types';
 export interface GraveProps {
   input: DependencyInput;
   report: PackageReport | null;
+  onOpen?: (button: HTMLButtonElement) => void;
 }
 
 type Shape = 'dead' | 'dying' | 'alive' | 'unknown' | 'pending';
@@ -45,7 +46,7 @@ function GraveIcon({ shape }: { shape: Shape }) {
   );
 }
 
-export function Grave({ input, report }: GraveProps) {
+export function Grave({ input, report, onOpen }: GraveProps) {
   const name = input.name;
 
   // Pending slot: not a button yet, no report
@@ -70,6 +71,8 @@ export function Grave({ input, report }: GraveProps) {
       type="button"
       className={`grave grave--${verdict}`}
       aria-label={`${name}: ${verdict}`}
+      aria-haspopup="dialog"
+      onClick={(e) => onOpen?.(e.currentTarget)}
     >
       <span className="grave__shape" aria-hidden="true">
         <GraveIcon shape={verdict} />

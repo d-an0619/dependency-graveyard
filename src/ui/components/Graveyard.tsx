@@ -7,8 +7,10 @@
  * sorted DEAD -> DYING -> UNKNOWN -> ALIVE, then alphabetically (FR-5.1).
  */
 
+import { useState } from 'react';
 import type { DependencyInput, PackageReport, Verdict } from '../../types';
 import { Grave } from './Grave';
+import { Epitaph } from './Epitaph';
 
 export interface GraveyardProps {
   inputs: DependencyInput[];
@@ -26,6 +28,7 @@ const VERDICT_ORDER: Record<Verdict, number> = {
 };
 
 export function Graveyard({ inputs, reports, allDone }: GraveyardProps) {
+  const [open, setOpen] = useState<{ report: PackageReport; trigger: HTMLElement } | null>(null);
   let slots: { input: DependencyInput; report: PackageReport | null }[] = inputs.map(
     (input, i) => ({ input, report: reports[i] ?? null }),
   );
@@ -43,8 +46,16 @@ export function Graveyard({ inputs, reports, allDone }: GraveyardProps) {
   return (
     <div className="graveyard">
       {slots.map(({ input, report }) => (
-        <Grave key={input.name} input={input} report={report} />
+        <Grave
+          key={input.name}
+          input={input}
+          report={report}
+          onOpen={(trigger) => report && setOpen({ report, trigger })}
+        />
       ))}
+      {open && (
+        <Epitaph report={open.report} returnFocusTo={open.trigger} onClose={() => setOpen(null)} />
+      )}
     </div>
   );
 }
