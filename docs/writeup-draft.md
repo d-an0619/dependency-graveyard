@@ -25,7 +25,7 @@ from an unrelated package that happens to share the name — Kiro fixed it in th
 (FR-2.1: classify first, make no request; FR-5.2: hide registry fields when there is no registry data),
 rewrote the design's orchestration section, updated task 12.1, then implemented `analyzePackage` (`b1068f4`).
 
-Progress at time of writing: 23 of 40 tasks done (scaffold, deploy, core, I/O, sample). The UI tasks remain. `[CHECK: update before submit]`
+All 40 tasks are done. The last UI tasks (Epitaph modal with focus trap and focus return, keyboard access, reduced motion, App-level tests) each took Kiro about a minute and under 2 credits; the suite grew from 75 to 85 tests along the way.
 
 ## Property-based testing
 
@@ -85,7 +85,8 @@ investigating the "hook didn't fire" question, Kiro fetched the official hooks d
 
 - `.kiro/agents/a11y-reviewer.json`: read-only accessibility reviewer for `src/ui` (fs_write denied),
   checking keyboard access, focus, color-only verdicts, reduced motion and dialog focus against FR-8.x / FR-5.3.
-  Registered (`kiro-cli agent list`) but not yet run, since the UI doesn't exist yet. `[CHECK: update after UI]`
+  Registered (`kiro-cli agent list`); its checklist became tasks 14.1/14.2, which Kiro implemented with tests that
+  assert distinct labels and icons per verdict and that no animation runs outside `prefers-reduced-motion: no-preference`.
 - When asked how hooks, MCP and agents are configured, Kiro CLI spawned its `introspect` subagent on
   its own to read its documentation rather than answer from memory.
 
