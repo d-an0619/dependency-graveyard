@@ -74,8 +74,8 @@
 
 ## 14. Accessibility
 
-- [ ] 14.1 Keyboard navigability and visible `:focus-visible` styles on all interactive elements; skip-to-graveyard landmark. _Requirements: FR-8.1_
-- [ ] 14.2 Verify verdicts are never conveyed by color alone (shape + label) and that reduced-motion mode disables fog/ghost/moon animations. _Requirements: FR-8.2, FR-8.3_
+- [x] 14.1 Keyboard navigability and visible `:focus-visible` styles on all interactive elements; skip-to-graveyard landmark. _Requirements: FR-8.1_
+- [x] 14.2 Verify verdicts are never conveyed by color alone (shape + label) and that reduced-motion mode disables fog/ghost/moon animations. _Requirements: FR-8.2, FR-8.3_
 
 ## 15. UI tests
 

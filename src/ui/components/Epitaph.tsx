@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useId, useRef } from 'react';
-import type { PackageReport } from '../../types';
+import type { PackageReport, Verdict } from '../../types';
 import { computeLastPublish } from '../../core/verdict';
 
 export interface EpitaphProps {
@@ -19,6 +19,13 @@ export interface EpitaphProps {
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+const SECTION_TITLE: Record<Verdict, string> = {
+  DEAD: 'Cause of death',
+  DYING: 'Cause of death',
+  ALIVE: 'Vital signs',
+  UNKNOWN: 'Why unknown',
+};
 
 function formatDate(d: Date): string {
   return d.toISOString().slice(0, 10);
@@ -99,7 +106,7 @@ export function Epitaph({ report, onClose, returnFocusTo }: EpitaphProps) {
         </dl>
 
         <section aria-label="Reasons">
-          <h3>{verdict === 'UNKNOWN' ? 'Why unknown' : 'Cause of death'}</h3>
+          <h3>{SECTION_TITLE[verdict]}</h3>
           <ul>
             {report.verdictReasons.map((r) => (
               <li key={r}>{r}</li>

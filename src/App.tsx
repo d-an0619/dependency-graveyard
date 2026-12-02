@@ -93,7 +93,7 @@ export default function App() {
           </h1>
         </header>
 
-        <main id="graveyard" style={{ flex: 1, padding: '0 1rem 4rem' }}>
+        <main id="graveyard" tabIndex={-1} style={{ flex: 1, padding: '0 1rem 4rem' }}>
           <PasteForm onSubmit={handleSubmit} disabled={isRunning} />
 
           {state.phase !== 'idle' && (

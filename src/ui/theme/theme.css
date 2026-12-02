@@ -69,7 +69,7 @@ body {
 
 /* Visible focus ring on every interactive element (FR-8.1) */
 :focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode */
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
 }
@@ -314,7 +314,7 @@ body {
 }
 
 .paste-form__textarea:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode */
   border-color: rgba(245, 240, 216, 0.5);
   box-shadow: var(--focus-ring);
 }
@@ -382,7 +382,7 @@ body {
 }
 
 .paste-form__btn--primary:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode */
   box-shadow: var(--focus-ring), 0 2px 8px rgba(192, 57, 43, 0.3);
 }
 
@@ -398,7 +398,7 @@ body {
 }
 
 .paste-form__btn--secondary:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode */
   box-shadow: var(--focus-ring);
 }
 
@@ -509,7 +509,7 @@ button.grave:active {
 }
 
 button.grave:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode */
   box-shadow: var(--focus-ring);
 }
 
@@ -604,5 +604,14 @@ button.grave:focus-visible {
 .epitaph__facts dd { margin: 0; overflow-wrap: anywhere; }
 .epitaph a { color: var(--color-moon); }
 .epitaph a:focus-visible,
-.epitaph__close:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.epitaph__close:focus-visible { outline: 2px solid transparent; /* shown in forced-colors mode */ box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
 .epitaph__close { margin-top: 1rem; padding: 0.4rem 1rem; cursor: pointer; }
+
+/* ----- Reduced motion: drop remaining transitions and hover movement (FR-8.3) ----- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+  button.grave:hover { transform: none; }
+}
